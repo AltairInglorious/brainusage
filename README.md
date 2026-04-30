@@ -96,19 +96,26 @@ Once enabled, a provider-marked indicator appears in the top panel. Click it to 
 
 ### Panel display modes
 
-On GNOME, open the popup and use the **Panel display** switches to choose which top-bar values are shown:
+On GNOME, open the popup and use the **Panel metrics** switches to choose which top-bar values are shown:
 
 | Mode | Description |
 |------|-------------|
-| Claude Session | Claude session value in the panel as `s` |
-| Claude Week | Claude week value in the panel as `w` |
-| Codex Session | Codex session value in the panel as `s` |
-| Codex Week | Codex week value in the panel as `w` |
+| Claude Session | Claude session value in the panel |
+| Claude Week | Claude week value in the panel |
+| Codex Session | Codex session value in the panel |
+| Codex Week | Codex week value in the panel |
 
 You can enable more than one of these at the same time, including all four values.
 
 On KDE, right-click the widget → **Configure** → **Panel label** to pick a single
 mode: All (minimum), Claude Session, Claude Weekly, Codex Session or Codex Weekly.
+
+### Panel label style
+
+On GNOME, open the **Label style** submenu to choose how the panel names its metrics:
+
+- **Compact**: abbreviated labels (`s`, `w`)
+- **Expanded**: full labels (`Session`, `Week`)
 
 ### Panel percent mode
 
