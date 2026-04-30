@@ -1,6 +1,6 @@
 # Brain Usage
 
-Tracks your AI usage limits for **Claude** (Anthropic) and **Codex/ChatGPT** (OpenAI) and displays provider-marked percentages in your desktop panel. Available for both **GNOME Shell** and **KDE Plasma**.
+Tracks your AI usage limits for **Claude** (Anthropic) and **Codex/ChatGPT** (OpenAI) and displays remaining/used percentages in your desktop panel. Available for both **GNOME Shell** and **KDE Plasma**.
 
 ![GNOME Shell 45+](https://img.shields.io/badge/GNOME_Shell-45--49-blue)
 ![KDE Plasma 5/6](https://img.shields.io/badge/KDE_Plasma-5_%26_6-blue)
@@ -11,7 +11,7 @@ Tracks your AI usage limits for **Claude** (Anthropic) and **Codex/ChatGPT** (Op
 - Session and weekly usage tracking for Claude and Codex
 - Color-coded progress bars (green / yellow / red) based on remaining percentage
 - Configurable panel display: show any combination of Claude/Codex session and week values
-- Provider icons in the panel and popup, with Claude highlighted in orange
+- Provider icons in the panel and popup
 - Toggle the panel percentage between remaining and used
 - Desktop notifications when usage drops below 20%
 - Auto-refresh every 3 minutes with manual refresh option
@@ -33,6 +33,7 @@ These credential files are created automatically when you sign in to the respect
 1. Download the latest `brainusage@altairinglorious.shell-extension.zip` from [Releases](https://github.com/AltairInglorious/brainusage/releases/latest)
 
 2. Install via terminal:
+
    ```bash
    gnome-extensions install --force brainusage@altairinglorious.shell-extension.zip
    ```
@@ -87,9 +88,9 @@ bash scripts/kde/install.sh   # auto-detects Plasma 5 vs 6 and installs the matc
 
 ## Usage
 
-Once enabled, a provider-marked indicator appears in the top panel. Click it to see a detailed breakdown:
+Once enabled, a percentage indicator appears in the top panel. Click it to see a detailed breakdown:
 
-- **Session** and **Week** usage windows for each provider in the popup
+- **Session** and **Weekly** usage windows for each provider in the popup
 - Progress bars with color-coded status
 - Time until each window resets
 - Next automatic update countdown
@@ -98,12 +99,12 @@ Once enabled, a provider-marked indicator appears in the top panel. Click it to 
 
 On GNOME, open the popup and use the **Panel metrics** switches to choose which top-bar values are shown. The popup stays open while you toggle them, so you can adjust several at once before closing it:
 
-| Mode | Description |
-|------|-------------|
+| Mode           | Description                       |
+| -------------- | --------------------------------- |
 | Claude Session | Claude session value in the panel |
-| Claude Week | Claude week value in the panel |
-| Codex Session | Codex session value in the panel |
-| Codex Week | Codex week value in the panel |
+| Claude Week    | Claude week value in the panel    |
+| Codex Session  | Codex session value in the panel  |
+| Codex Week     | Codex week value in the panel     |
 
 You can enable more than one of these at the same time, including all four values.
 
