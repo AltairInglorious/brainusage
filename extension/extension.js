@@ -18,7 +18,7 @@ import {createFetch} from './lib/runtime/fetch.js';
 import {
     buildUsageViewModel,
     PANEL_DISPLAY_MODES,
-    PANEL_LABEL_MODES,
+    PANEL_LABEL_STYLES,
     PANEL_PERCENT_MODES,
 } from './lib/ui/render.js';
 
@@ -237,7 +237,7 @@ class UsageIndicator extends PanelMenu.Button {
         this._lastSummary = null;
         this._timerSourceId = 0;
         this._displayModeItems = [];
-        this._labelModeItems = [];
+        this._labelStyleItems = [];
         this._percentModeItems = [];
         this._settingsChangedIds = [];
 
@@ -266,7 +266,7 @@ class UsageIndicator extends PanelMenu.Button {
         this._settingsChangedIds = [
             this._settings.connect('changed::panel-display-modes', onSettingsChanged),
             this._settings.connect('changed::panel-percent-mode', onSettingsChanged),
-            this._settings.connect('changed::panel-label-mode', onSettingsChanged),
+            this._settings.connect('changed::panel-label-style', onSettingsChanged),
         ];
     }
 
@@ -342,7 +342,7 @@ class UsageIndicator extends PanelMenu.Button {
 
     _updateOrnaments() {
         this._updateDisplayOrnaments();
-        this._updateLabelModeOrnaments();
+        this._updateLabelStyleOrnaments();
         this._updatePercentModeOrnaments();
     }
 
@@ -375,27 +375,27 @@ class UsageIndicator extends PanelMenu.Button {
 
     _buildLabelSubmenu() {
         this._labelSubmenu = new PopupMenu.PopupSubMenuMenuItem('Label style');
-        this._labelModeItems = [];
+        this._labelStyleItems = [];
 
-        for (const mode of PANEL_LABEL_MODES) {
-            const item = new PopupMenu.PopupMenuItem(mode === 'expanded' ? 'Expanded' : 'Compact');
-            item._labelModeKey = mode;
+        for (const style of PANEL_LABEL_STYLES) {
+            const item = new PopupMenu.PopupMenuItem(style === 'expanded' ? 'Expanded' : 'Compact');
+            item._labelStyleKey = style;
             item.connect('activate', () => {
-                this._settings.set_string('panel-label-mode', mode);
+                this._settings.set_string('panel-label-style', style);
             });
-            this._labelModeItems.push(item);
+            this._labelStyleItems.push(item);
             this._labelSubmenu.menu.addMenuItem(item);
         }
 
-        this._updateLabelModeOrnaments();
+        this._updateLabelStyleOrnaments();
         this.menu.addMenuItem(this._labelSubmenu);
     }
 
-    _updateLabelModeOrnaments() {
-        const current = this._settings.get_string('panel-label-mode');
-        for (const item of this._labelModeItems) {
+    _updateLabelStyleOrnaments() {
+        const current = this._settings.get_string('panel-label-style');
+        for (const item of this._labelStyleItems) {
             item.setOrnament(
-                item._labelModeKey === current
+                item._labelStyleKey === current
                     ? PopupMenu.Ornament.DOT
                     : PopupMenu.Ornament.NONE,
             );
@@ -451,7 +451,7 @@ class UsageIndicator extends PanelMenu.Button {
             pollIntervalMs: DEFAULT_POLL_INTERVAL_MS,
             panelDisplayModes: this._getPanelDisplayModes(),
             panelPercentMode: this._settings.get_string('panel-percent-mode'),
-            panelLabelMode: this._settings.get_string('panel-label-mode'),
+            panelLabelStyle: this._settings.get_string('panel-label-style'),
         }));
     }
 
@@ -462,7 +462,7 @@ class UsageIndicator extends PanelMenu.Button {
             pollIntervalMs: DEFAULT_POLL_INTERVAL_MS,
             panelDisplayModes: this._getPanelDisplayModes(),
             panelPercentMode: this._settings.get_string('panel-percent-mode'),
-            panelLabelMode: this._settings.get_string('panel-label-mode'),
+            panelLabelStyle: this._settings.get_string('panel-label-style'),
         }));
     }
 

@@ -16,7 +16,7 @@
         Options: left, used
       </description>
     </key>
-    <key name="panel-label-mode" type="s">
+    <key name="panel-label-style" type="s">
       <default>'compact'</default>
       <summary>Whether the panel uses compact or expanded labels</summary>
       <description>

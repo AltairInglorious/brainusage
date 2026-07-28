@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'bun:test';
 
-import {buildUsageViewModel, formatRelativeTime, getDotColor} from '../../shared/ui/render.js';
+import {buildUsageViewModel, formatRelativeTime, getDotColor, PANEL_LABEL_MODES} from '../../shared/ui/render.js';
 
 const NOW = new Date('2026-02-09T10:00:00Z').getTime();
 
@@ -99,7 +99,7 @@ describe('buildUsageViewModel', () => {
         expect(claude.warning).toBe('');
     });
 
-    test('panelLabelMode expanded spells out session and week', () => {
+    test('panelLabelStyle expanded spells out session and week', () => {
         const view = buildUsageViewModel({
             providers: {
                 claude: {
@@ -121,9 +121,9 @@ describe('buildUsageViewModel', () => {
                     },
                 },
             },
-        }, {now: NOW, panelLabelMode: 'expanded'});
+        }, {now: NOW, panelLabelStyle: 'expanded'});
 
-        expect(view.panelLabelMode).toBe('expanded');
+        expect(view.panelLabelStyle).toBe('expanded');
         expect(view.panelGroups).toEqual([
             makePanelGroup('codex', 'Codex', [
                 {key: 'codex-session', label: 'Session', percentText: '73%'},
@@ -169,6 +169,38 @@ describe('buildUsageViewModel', () => {
     test('accepts custom version string', () => {
         const view = buildUsageViewModel(null, {now: NOW, version: 'test 1.0'});
         expect(view.version).toBe('test 1.0');
+    });
+
+    // panelLabel is the single-metric string KDE renders; PANEL_LABEL_MODES is its selector.
+    // GNOME uses panelGroups/panelDisplayModes instead — the two must not drift apart.
+    test('panelLabel follows panelLabelMode for every KDE mode', () => {
+        const summary = {
+            minRemainingPct: 25,
+            providers: {
+                claude: {code: 'OK', data: {sessionRemainingPct: 60, weeklyRemainingPct: 25}},
+                codex: {code: 'OK', data: {sessionRemainingPct: 73, weeklyRemainingPct: 91}},
+            },
+        };
+
+        const expected = {
+            'min': '25%',
+            'claude-session': '60%',
+            'claude-weekly': '25%',
+            'codex-session': '73%',
+            'codex-weekly': '91%',
+        };
+
+        expect(PANEL_LABEL_MODES).toEqual(Object.keys(expected));
+
+        for (const mode of PANEL_LABEL_MODES) {
+            const view = buildUsageViewModel(summary, {now: NOW, panelLabelMode: mode});
+            expect(view.panelLabel).toBe(expected[mode]);
+        }
+    });
+
+    test('panelLabel falls back to the minimum for missing data', () => {
+        expect(buildUsageViewModel(null, {now: NOW}).panelLabel).toBe('--');
+        expect(buildUsageViewModel({providers: {}}, {now: NOW, panelLabelMode: 'bogus'}).panelLabel).toBe('--');
     });
 
     test('panelDisplayModes can render a single selected metric', () => {
